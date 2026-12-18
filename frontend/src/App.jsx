@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import InterviewPage from './interview/InterviewPage.jsx';
+import './interview/interview.css';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -13,6 +15,11 @@ import AuthModal from './components/AuthModal';
 export default function App() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState('signup'); // 'signup' | 'signin'
+  const [activeView, setActiveView] = useState('home');
+
+  if (activeView === 'interview') {
+    return <InterviewPage onBack={() => setActiveView('home')} />;
+  }
 
   const handleOpenSignUp = () => {
     setAuthMode('signup');
@@ -34,6 +41,7 @@ export default function App() {
       <Navbar 
         onOpenSignUp={handleOpenSignUp} 
         onOpenSignIn={handleOpenSignIn} 
+        onOpenInterview={() => setActiveView('interview')}
       />
 
       {/* Main Page Content */}

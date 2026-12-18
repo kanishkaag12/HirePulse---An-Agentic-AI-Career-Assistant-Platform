@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
 
-export default function Navbar({ onOpenSignUp, onOpenSignIn }) {
+export default function Navbar({ onOpenSignUp, onOpenSignIn, onOpenInterview }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -82,6 +82,13 @@ export default function Navbar({ onOpenSignUp, onOpenSignIn }) {
                 {link.name}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onOpenInterview}
+              className="px-3.5 py-1.5 text-sm font-medium text-[#292C24]/85 hover:text-[#465238] rounded-full transition-colors hover:bg-white/50"
+            >
+              Interview
+            </button>
           </nav>
 
           {/* Action Buttons */}
@@ -126,6 +133,16 @@ export default function Navbar({ onOpenSignUp, onOpenSignIn }) {
                 {link.name}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenInterview();
+              }}
+              className="px-3 py-2 text-left text-base font-medium text-[#292C24] rounded-lg hover:bg-[#E8E2D2]/70 transition-colors"
+            >
+              Interview
+            </button>
             <div className="pt-4 border-t border-[#E8E2D2] flex flex-col gap-2.5">
               <button
                 onClick={() => {
